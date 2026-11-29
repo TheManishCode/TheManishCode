@@ -347,24 +347,24 @@ def build_about(user, repos, total):
     (ASSETS / "about-panel.svg").write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
 
 def build_exploring(repos):
-    """Two compact, equal-size cards (each linked separately in the README)."""
-    sans = "-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
-    def card(name_file, label, row):
-        root = ET.Element(tag("svg"), {"width": "430", "height": "96", "viewBox": "0 0 430 96", "role": "img", "aria-label": label})
-        ET.SubElement(root, tag("rect"), {"x": ".5", "y": ".5", "width": "429", "height": "95", "rx": "12", "fill": "#151b23", "stroke": "#262c36"})
-        def text(x, y, value, size=12, color="#f0f6fc", weight="400", family=sans, **extra):
-            el = ET.SubElement(root, tag("text"), {"x": str(x), "y": str(y), "fill": color, "font-family": family, "font-size": str(size), "font-weight": str(weight), **extra})
-            el.text = value
-        num, name, desc, lang, color = row
-        text(22, 36, "> ALSO EXPLORING " + num, 9, "#3fb950", "700", MONO, **{"letter-spacing": "1.2"})
-        ET.SubElement(root, tag("rect"), {"x": "22", "y": "50", "width": "26", "height": "26", "rx": "5", "fill": color})
-        text(35, 67, "PY" if lang == "Python" else "C+", 9, "#ffffff", "700", MONO, **{"text-anchor": "middle"})
-        text(62, 60, name, 14, "#f0f6fc", "700")
-        text(62, 77, desc, 11, "#9198a1")
-        text(408, 60, lang, 9, "#8b949e", "500", MONO, **{"text-anchor": "end"})
-        (ASSETS / name_file).write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
-    card("explore-aeris.svg", "AERIS: Wayland desktop panels that render files in place", ("01", "AERIS", "Wayland desktop panels that render files in place", "Python", "#3572A5"))
-    card("explore-career-engine.svg", "Career Engine: local-first, explainable career-email signals", ("02", "Career Engine", "Local-first, explainable career-email signals", "C++", "#f34b7d"))
+    root = ET.Element(tag("svg"), {"width":"430", "height":"168", "viewBox":"0 0 430 168", "role":"img", "aria-label":"Other projects: AERIS and Career Engine"})
+    ET.SubElement(root, tag("rect"), {"x":".5","y":".5","width":"429","height":"167","rx":"12","fill":"#151b23","stroke":"#262c36"})
+    def text(x,y,value,size=12,color="#f0f6fc",weight="400",family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",letter="0"):
+        el=ET.SubElement(root,tag("text"),{"x":str(x),"y":str(y),"fill":color,"font-family":family,"font-size":str(size),"font-weight":str(weight),"letter-spacing":str(letter)})
+        el.text=value
+        return el
+    text(22,30,"> ALSO EXPLORING",10,"#3fb950","700","ui-monospace,SFMono-Regular,Menlo,Consolas,monospace","1.2")
+    ET.SubElement(root,tag("path"),{"d":"M22 42h386","stroke":"#303844"})
+    data=[("01","AERIS","Wayland desktop panels that render files in place","Python","#3572A5"),("02","Career Engine","Local-first, explainable career-email signals","C++","#f34b7d")]
+    for i,(num,name,desc,lang,color) in enumerate(data):
+        y=75+i*62
+        text(22,y,num,10,"#8b949e","600","ui-monospace,SFMono-Regular,Menlo,Consolas,monospace")
+        ET.SubElement(root,tag("rect"),{"x":"52","y":str(y-17),"width":"22","height":"22","rx":"4","fill":color})
+        badge=ET.SubElement(root,tag("text"),{"x":"63","y":str(y-2),"fill":"#ffffff","font-family":"ui-monospace,SFMono-Regular,Menlo,Consolas,monospace","font-size":"8","font-weight":"700","text-anchor":"middle"}); badge.text="PY" if lang=="Python" else "C+"
+        text(88,y-3,name,14,"#f0f6fc","700")
+        text(88,y+16,desc,11,"#9198a1")
+        text(408,y-3,lang,9,"#8b949e","500","ui-monospace,SFMono-Regular,Menlo,Consolas,monospace").set("text-anchor","end")
+    (ASSETS/"also-exploring.svg").write_text(ET.tostring(root,encoding="unicode",xml_declaration=True),encoding="utf-8")
 
 def build_toolchain(repos):
     source=Path(__file__).parent/"templates"/"stock-list.svg"

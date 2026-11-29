@@ -21,15 +21,8 @@
 <p align="center">
   <a href="https://github.com/TheManishCode/MemoryLab"><img src="./assets/featured-memorylab.svg" width="49%" alt="MemoryLab project card"></a>
   <a href="https://todoh.manishp.dev"><img src="./assets/featured-todoh.svg" width="49%" alt="to;doh event planner project card"></a>
-</p>
-
-<p align="center">
   <a href="https://github.com/TheManishCode/vtu-diary-extension"><img src="./assets/featured-vtu-diary.svg" width="49%" alt="VTU diary extension project card"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/TheManishCode/AERIS"><img src="./assets/explore-aeris.svg" width="49%" alt="AERIS project card"></a>
-  <a href="https://github.com/TheManishCode/career-engine-core"><img src="./assets/explore-career-engine.svg" width="49%" alt="Career Engine project card"></a>
+  <a href="https://github.com/TheManishCode/AERIS"><img src="./assets/also-exploring.svg" width="49%" alt="Also exploring: AERIS and Career Engine"></a>
 </p>
 
 ## Languages & tools
