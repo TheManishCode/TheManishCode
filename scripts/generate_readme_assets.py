@@ -122,6 +122,23 @@ def build_hud(user, repos, total):
     (ASSETS / "profile-hud.svg").write_text("".join(svg), encoding="utf-8")
 
 
+HEADERS = {"about": "ABOUT", "projects": "PROJECTS", "languages": "LANGUAGES & TOOLS",
+           "activity": "GITHUB ACTIVITY", "mixtape": "REPOSITORY MIXTAPE", "findme": "FIND ME"}
+
+
+def build_headers():
+    """Terminal-style section headers: `> TITLE ┄┄┄┄` -> assets/header-*.svg."""
+    for key, title in HEADERS.items():
+        label = html.escape(title)
+        width = 880
+        tx = 4 + 13.4 * (len(title) + 2) + 16
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="40" viewBox="0 0 {width} 40" role="img" aria-label="{label}">'
+               f'<text x="4" y="26" fill="#3fb950" font-family="{MONO}" font-size="19" font-weight="700" letter-spacing="2">'
+               f'<tspan fill="#2ea043" font-weight="400">&gt;</tspan> {label}</text>'
+               f'<line x1="{tx:.0f}" y1="20" x2="{width-4}" y2="20" stroke="#30363d" stroke-width="1.5" stroke-dasharray="3 4"/></svg>')
+        (ASSETS / f"header-{key}.svg").write_text(svg, encoding="utf-8")
+
+
 def build_ascii():
     """Standalone animated ASCII wordmark -> assets/ascii.svg (placed independently in the README)."""
     wordmark = ET.parse(Path(__file__).parent / "templates" / "wordmark.svg").getroot()
@@ -414,6 +431,7 @@ def main():
     total, _ = contributions()
     build_hud(user, repos, total)
     build_ascii()
+    build_headers()
     build_terminal()
     build_icons()
     build_about(user, repos, total)
