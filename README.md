@@ -16,7 +16,7 @@
   <img src="./assets/profile-hud.svg" width="100%" alt="GitHub profile stats: original repositories, languages, contributions and year joined">
 </p>
 
-## Selected projects
+## Projects
 
 <table>
   <tr>
@@ -48,10 +48,6 @@
 Also used: `React` · `Flutter` · `Linux` · `Git`
 
 ## GitHub activity
-
-The contribution graph and repository mixtape update from public GitHub data.
-
-### Contribution log
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/TheManishCode/TheManishCode/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated GitHub contribution graph">
