@@ -8,74 +8,9 @@
 ## About
 
 <p align="center">
-  <img src="./assets/terminal.svg?v=5" width="500" alt="Terminal: Connecting to Manish Mainframe. Type 'help' to see a list of available commands.">
-  <a href="https://manishp.dev"><img src="./assets/about-panel.svg?v=5" width="300" alt="QR code linking to manishp.dev"></a>
+  <a href="https://terminal.manishp.dev"><img src="./assets/terminal.svg?v=6" width="520" alt="Terminal replica cycling through help, whoami, skills, quote and ls"></a>
+  <a href="https://manishp.dev"><img src="./assets/about-panel.svg?v=6" width="300" alt="QR code linking to manishp.dev"></a>
 </p>
-
-<details><summary><code>&gt; help</code></summary>
-
-```text
-Available commands:
-  whoami     - User introduction
-  skills     - Technical capabilities
-  projects   - GitHub repositories
-  ls         - List directory contents
-  quote      - Display a random quote
-```
-</details>
-
-<details><summary><code>&gt; whoami</code></summary>
-
-```text
-User: Manish
-Role: CS Undergrad (Final Year)
-Focus: AI/ML & Security
-Status: Online
-------------------------------------
-Passionate about cybersecurity, tool development,
-and exploring the depths of the web.
-```
-</details>
-
-<details><summary><code>&gt; skills</code></summary>
-
-```text
-[Languages]  Python, JavaScript, C, C++, Bash
-[Tools]      Git, Docker, BurpSuite, Metasploit
-[Focus]      Automation, Web Security, OSINT
-```
-</details>
-
-<details><summary><code>&gt; projects</code></summary>
-
-```text
-- Red-vs-Blue-Sim (Python, HTML)
-- Insecure-Coffee-Shop (Ejs, JavaScript, CSS)
-- Check GitHub for more...
-```
-</details>
-
-<details><summary><code>&gt; ls</code></summary>
-
-```text
-drwxr-xr-x  guest  guest  4096  Nov 25 12:00  .
-drwxr-xr-x  root   root   4096  Nov 25 00:00  ..
--rwxr-xr-x  guest  guest   512  Nov 25 12:01  whoami
--rw-r--r--  guest  guest  1024  Nov 25 12:02  skills.md
--rw-r--r--  guest  guest  2048  Nov 25 12:03  projects.txt
--rw-r--r--  guest  guest   128  Nov 25 12:04  contact.info
--r--------  admin  admin    64  Nov 25 00:00  secret_key.pem
-```
-</details>
-
-<details><summary><code>&gt; quote</code></summary>
-
-```text
-"Talk is cheap. Show me the code." - Linus Torvalds
-```
-</details>
-
-<p align="center"><a href="https://terminal.manishp.dev">Open the full interactive terminal ↗</a></p>
 
 <p align="center">
   <img src="./assets/profile-hud.svg" width="100%" alt="GitHub profile stats: original repositories, languages, contributions and year joined">
