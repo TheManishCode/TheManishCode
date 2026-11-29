@@ -7,11 +7,16 @@
 
 ## About
 
-<p align="center">
-  <a href="https://themanishcode.github.io/"><img src="https://img.shields.io/badge/%3E_-INITIALIZE_TERMINAL_CORE-000000?style=for-the-badge&logo=gnu-bash&logoColor=39FF14&border=true" alt="Initialize Terminal"></a>
-</p>
-
-<img src="./assets/about-panel.svg" width="100%" alt="Terminal preview, profile summary, and a scannable QR code linking to manishp.dev">
+<table>
+  <tr>
+    <td width="70%" valign="middle">
+      <a href="https://terminal.manishp.dev"><img src="./assets/terminal.svg" width="100%" alt="Terminal at terminal.manishp.dev — type 'help' to see commands"></a>
+    </td>
+    <td width="30%" align="center" valign="middle">
+      <a href="https://manishp.dev"><img src="./assets/about-panel.svg" width="100%" alt="Scannable QR code linking to manishp.dev"></a>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="./assets/profile-hud.svg" width="100%" alt="GitHub profile stats: original repositories, languages, contributions and year joined">

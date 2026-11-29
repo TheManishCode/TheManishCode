@@ -147,11 +147,45 @@ def build_ascii():
     (ASSETS / "ascii.svg").write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
 
 
+def build_terminal():
+    """Replica of terminal.manishp.dev for the About section -> assets/terminal.svg."""
+    mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+    root = ET.Element(tag("svg"), {
+        "width": "600", "height": "266", "viewBox": "0 0 600 266",
+        "role": "img", "aria-label": "Terminal at terminal.manishp.dev: Connecting to Manish Mainframe, welcome GUEST, type help for commands",
+    })
+    ET.SubElement(root, tag("rect"), {"x": ".5", "y": ".5", "width": "599", "height": "265", "rx": "4", "fill": "#0d1117", "stroke": "#30363d"})
+    ET.SubElement(root, tag("rect"), {"x": ".5", "y": "222.5", "width": "599", "height": "43", "fill": "#0a0e14", "stroke": "#30363d"})
+    lines = [
+        (46, "Connecting to Manish Mainframe...", "#58a6ff", 0.3),
+        (67, "Connection established. Bypassing security protocols...", "#58a6ff", 1.2),
+        (88, "Authentication successful. Welcome, GUEST.", "#2ea043", 2.1),
+        (109, "-" * 52, "#c9d1d9", 2.6),
+        (130, "Type 'help' to see a list of available commands.", "#c9d1d9", 3.0),
+    ]
+    for y, value, color, begin in lines:
+        node = ET.SubElement(root, tag("text"), {
+            "x": "20", "y": str(y), "fill": color, "font-family": mono, "font-size": "12.5",
+            "xml:space": "preserve",
+        })
+        node.text = value
+        t = begin / 3.6
+        ET.SubElement(node, tag("animate"), {
+            "attributeName": "opacity", "values": "0;0;1;1", "keyTimes": f"0;{t:.4f};{t+0.001:.4f};1",
+            "dur": "3.6s", "begin": "0s", "fill": "freeze", "calcMode": "discrete",
+        })
+    prompt = ET.SubElement(root, tag("text"), {"x": "20", "y": "248", "fill": "#2ea043", "font-family": mono, "font-size": "13"})
+    prompt.text = ">"
+    cursor = ET.SubElement(root, tag("rect"), {"x": "36", "y": "237", "width": "7", "height": "14", "fill": "#2ea043"})
+    ET.SubElement(cursor, tag("animate"), {"attributeName": "opacity", "values": "1;1;0;0", "keyTimes": "0;0.5;0.5;1", "dur": "1.1s", "begin": "3.4s", "repeatCount": "indefinite"})
+    (ASSETS / "terminal.svg").write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
+
+
 def build_about(user, repos, total):
     display = user.get("name") or USER
     root = ET.Element(tag("svg"), {
-        "width": "880", "height": "272", "viewBox": "0 0 880 272",
-        "role": "img", "aria-label": f"About {display}: terminal launcher, profile summary and portfolio QR code",
+        "width": "260", "height": "266", "viewBox": "0 0 260 266",
+        "role": "img", "aria-label": f"{display}: scannable QR code linking to manishp.dev",
     })
     style = ET.SubElement(root, tag("style"))
     style.text = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
@@ -179,7 +213,7 @@ def build_about(user, repos, total):
     qr.make(fit=True)
     matrix = qr.get_matrix()
     n = len(matrix)
-    qr_x, qr_y, qr_size = 610.0, 8.0, 250.0
+    qr_x, qr_y, qr_size = 5.0, 8.0, 250.0
     pitch = qr_size / n
     link = ET.SubElement(root, tag("a"), {"href": "https://manishp.dev", "aria-label": "Scan or select to open manishp.dev"})
     if avatar_png:
@@ -213,28 +247,6 @@ def build_about(user, repos, total):
                 "width": f"{pitch - inset*2:.3f}", "height": f"{pitch - inset*2:.3f}",
                 "rx": "0", "fill": color,
             })
-    def add_text(x, y, value, size, color, family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif", weight="400", letter="0"):
-        node = ET.SubElement(root, tag("text"), {
-            "x": str(x), "y": str(y), "fill": color, "font-family": family,
-            "font-size": str(size), "font-weight": str(weight), "letter-spacing": str(letter),
-        })
-        node.text = value
-        return node
-
-    # Terminal preview panel (GitHub READMEs cannot embed iframes, so this is a static stand-in).
-    mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
-    ET.SubElement(root, tag("rect"), {"x": "32.5", "y": "12.5", "width": "540", "height": "100", "rx": "9", "fill": "#0d1117", "stroke": "#30363d"})
-    ET.SubElement(root, tag("path"), {"d": "M33 21a8.5 8.5 0 0 1 8.5-8.5h522A8.5 8.5 0 0 1 572 21v13H33z", "fill": "#161b22"})
-    for i, c in enumerate(("#ff5f56", "#ffbd2e", "#27c93f")):
-        ET.SubElement(root, tag("circle"), {"cx": str(48+i*16), "cy": "24", "r": "4.5", "fill": c})
-    add_text(302, 28, "themanishcode.github.io", 10, "#8b949e", mono, "400", "0.3").set("text-anchor", "middle")
-    add_text(48, 58, "$ ./initialize --terminal-core", 12, "#39ff14", mono, "600")
-    add_text(48, 78, "> booting portfolio shell ... ok", 11, "#8b949e", mono)
-    add_text(48, 96, "> open https://themanishcode.github.io", 11, "#c9d1d9", mono)
-
-    add_text(36, 130, "[!] ROOT MSG: I build useful tools and make", 15, "#f0f6fc")
-    add_text(36, 153, "AI decisions testable, explainable, and human-controlled.", 14, "#c9d1d9")
-    add_text(36, 179, "FOCUS: AI/ML  ·  SECURITY  ·  DEVELOPER TOOLS", 10, "#8b949e", "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace", "500", "0.4")
     (ASSETS / "about-panel.svg").write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
 
 def build_exploring(repos):
@@ -305,6 +317,7 @@ def main():
     total, _ = contributions()
     build_hud(user, repos, total)
     build_ascii()
+    build_terminal()
     build_about(user, repos, total)
     build_exploring(repos)
     build_toolchain(repos)
