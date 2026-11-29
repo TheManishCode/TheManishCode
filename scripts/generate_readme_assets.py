@@ -344,7 +344,7 @@ def build_about(user, repos, total):
             (teal if (not in_finder(row, col) and (row*13+col*7) % 5 < 2) else dark).append(seg)
     ET.SubElement(link, tag("path"), {"d": "".join(dark), "fill": "#0b1416"})
     ET.SubElement(link, tag("path"), {"d": "".join(teal), "fill": TEAL})
-    (ASSETS / "about-panel.svg").write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
+    (ASSETS / "qr.svg").write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
 
 def build_exploring(repos):
     root = ET.Element(tag("svg"), {"width":"430", "height":"168", "viewBox":"0 0 430 168", "role":"img", "aria-label":"Other projects: AERIS and Career Engine"})

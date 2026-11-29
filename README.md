@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://terminal.manishp.dev"><img src="./assets/terminal.svg?v=8" width="500" alt="Terminal replica cycling through help, whoami, skills, quote and ls"></a>
-  <a href="https://manishp.dev"><img src="./assets/about-panel.svg?v=8" width="324" alt="QR code linking to manishp.dev"></a>
+  <a href="https://manishp.dev"><img src="./assets/qr.svg" width="324" alt="QR code linking to manishp.dev"></a>
 </p>
 
 <p align="center">
