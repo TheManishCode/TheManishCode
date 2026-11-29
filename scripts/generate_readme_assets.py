@@ -169,10 +169,10 @@ def _anim(parent, attr, points, total, mode="discrete"):
 
 
 def build_terminal():
-    """Self-playing replica of terminal.manishp.dev (real command text) -> assets/terminal.svg.
+    """Terminal window (boot sequence of terminal.manishp.dev) -> assets/terminal.svg.
 
-    READMEs cannot run scripts or iframes, so this loops through the site's commands instead."""
-    W, H, CH, STEP = 600, 380, 7.5, 18.5
+    Commands are run by the visitor via the <details> blocks in the README."""
+    W, H, STEP = 500, 320, 18.5
     boot = [
         ("Connecting to Manish Mainframe...", "#58a6ff", 0.4),
         ("Connection established. Bypassing security protocols...", "#58a6ff", 1.3),
@@ -180,212 +180,94 @@ def build_terminal():
         ("-" * 50, "#c9d1d9", 2.7),
         ("Type 'help' to see a list of available commands.", "#c9d1d9", 3.1),
     ]
-    out = {
-        "help": ["Available commands:", "  whoami     - User introduction", "  skills     - Technical capabilities",
-                 "  projects   - GitHub repositories", "  socials    - Connect links", "  contact    - Communication channels",
-                 "  ls         - List directory contents", "  quote      - Display a random quote", "  clear      - Clear terminal output"],
-        "whoami": ["User: Manish", "Role: CS Undergrad (Final Year)", "Focus: AI/ML & Security", "Status: Online",
-                   "-" * 36, "Passionate about cybersecurity, tool development,", "and exploring the depths of the web."],
-        "skills": ["[Languages]  Python, JavaScript, C, C++, Bash", "[Tools]      Git, Docker, BurpSuite, Metasploit",
-                   "[Focus]      Automation, Web Security, OSINT"],
-        "quote": ['"Talk is cheap. Show me the code." - Linus Torvalds'],
-        "ls": ["drwxr-xr-x  guest  guest  4096  Nov 25 12:00  .", "drwxr-xr-x  root   root   4096  Nov 25 00:00  ..",
-               "-rwxr-xr-x  guest  guest   512  Nov 25 12:01  whoami", "-rw-r--r--  guest  guest  1024  Nov 25 12:02  skills.md",
-               "-rw-r--r--  guest  guest  2048  Nov 25 12:03  projects.txt", "-rw-r--r--  guest  guest   128  Nov 25 12:04  contact.info",
-               "-r--------  admin  admin    64  Nov 25 00:00  secret_key.pem"],
-    }
-    order = ["help", "whoami", "skills", "quote", "ls"]
-
-    # ---- timeline (seconds) ----
-    type_dt, hold = 0.09, 5.0
-    events = []   # (cmd, type_start, enter_time, clear_start)
-    t = 4.2
-    for i, cmd in enumerate(order):
-        ts = t; te = ts + len(cmd) * type_dt + 0.35
-        shown_until = te + hold + len(out[cmd]) * 0.15
-        cs = shown_until; ce = cs + 5 * type_dt + 0.35
-        events.append((cmd, ts, te, cs, ce))
-        t = ce + 0.5
-    TOTAL = round(t + 0.6, 2)
-
-    root = ET.Element(tag("svg"), {
-        "width": str(W), "height": str(H), "viewBox": f"0 0 {W} {H}", "role": "img",
-        "aria-label": "Terminal replica of terminal.manishp.dev cycling through help, whoami, skills, quote and ls",
-    })
+    root = ET.Element(tag("svg"), {"width": str(W), "height": str(H), "viewBox": f"0 0 {W} {H}", "role": "img",
+        "aria-label": "Terminal: Connecting to Manish Mainframe. Welcome, GUEST. Type 'help' to see a list of available commands."})
     ET.SubElement(root, tag("rect"), {"x": ".5", "y": ".5", "width": str(W-1), "height": str(H-1), "rx": "4", "fill": "#0d1117", "stroke": "#30363d"})
     bar_y = H - 46
     ET.SubElement(root, tag("rect"), {"x": ".5", "y": str(bar_y+.5), "width": str(W-1), "height": "45", "fill": "#0a0e14", "stroke": "#30363d"})
-    defs = ET.SubElement(root, tag("defs"))
-
-    def line(parent, x, y, value, color):
-        n = ET.SubElement(parent, tag("text"), {"x": str(x), "y": f"{y:.1f}", "fill": color, "font-family": MONO, "font-size": "12.5", "xml:space": "preserve"})
-        n.text = value
-        return n
-
-    # boot lines: visible from their reveal time until the first `clear` is entered
-    first_clear = events[0][4]
-    y = 34
-    boot_group = ET.SubElement(root, tag("g"))
-    _anim(boot_group, "opacity", [(0, 1), (first_clear, 0), (TOTAL - 0.01, 0), (TOTAL, 1)], TOTAL)
-    # (boot group is hidden after the first clear; reset to visible at loop restart)
-    boot_group.set("opacity", "1")
     for k, (value, color, reveal) in enumerate(boot):
-        n = line(boot_group, 20, y + k*STEP, value, color)
-        _anim(n, "opacity", [(0, 0), (reveal, 1), (TOTAL - 0.01, 1)], TOTAL)
-    boot_end_y = y + len(boot)*STEP
-
-    # command groups
-    for idx, (cmd, ts, te, cs, ce) in enumerate(events):
-        g = ET.SubElement(root, tag("g"), {"opacity": "1"})
-        base = boot_end_y if idx == 0 else y
-        vis_end = ce if True else 0
-        _anim(g, "opacity", [(0, 0), (te, 1), (ce, 0)], TOTAL)
-        yy = base
-        n = ET.SubElement(g, tag("text"), {"x": "20", "y": f"{yy:.1f}", "font-family": MONO, "font-size": "12.5", "fill": "#c9d1d9", "xml:space": "preserve"})
-        pr = ET.SubElement(n, tag("tspan"), {"fill": "#2ea043"}); pr.text = ">"
-        pr.tail = f" {cmd}"
-        for k, value in enumerate(out[cmd], start=1):
-            line(g, 20, yy + k*STEP, value, "#c9d1d9")
-
-    # typed text in the input bar (clip-reveal per character) + cursor
+        n = ET.SubElement(root, tag("text"), {"x": "20", "y": f"{34 + k*STEP:.1f}", "fill": color, "font-family": MONO, "font-size": "12.5", "xml:space": "preserve"})
+        n.text = value
+        _anim_once(n, reveal)
     ET.SubElement(root, tag("text"), {"x": "20", "y": f"{bar_y+28}", "fill": "#2ea043", "font-family": MONO, "font-size": "13"}).text = ">"
+    hint = ET.SubElement(root, tag("text"), {"x": "52", "y": f"{bar_y+28}", "fill": "#6e7681", "font-family": MONO, "font-size": "12"})
+    hint.text = "run a command below  ↓"
     cursor = ET.SubElement(root, tag("rect"), {"x": "36", "y": f"{bar_y+15}", "width": "7", "height": "14", "fill": "#2ea043"})
-    cur_pts = [(0, 36)]
-    for ci, (cmd, ts, te, cs, ce) in enumerate(events):
-        for typed, st, en in ((cmd, ts, te), ("clear", cs, ce)):
-            cid = f"c{ci}{typed}"
-            clip = ET.SubElement(defs, tag("clipPath"), {"id": cid})
-            rect = ET.SubElement(clip, tag("rect"), {"x": "36", "y": f"{bar_y}", "width": "0", "height": "46"})
-            pts = [(0, 0)] + [(st + j*type_dt, j*CH) for j in range(len(typed)+1)] + [(en, 0)]
-            _anim(rect, "width", pts, TOTAL)
-            txt = ET.SubElement(root, tag("text"), {"x": "36", "y": f"{bar_y+28}", "fill": "#c9d1d9", "font-family": MONO, "font-size": "12.5", "clip-path": f"url(#{cid})", "xml:space": "preserve"})
-            txt.text = typed
-            cur_pts += [(st + j*type_dt, 36 + j*CH) for j in range(len(typed)+1)] + [(en, 36)]
-    _anim(cursor, "x", cur_pts, TOTAL)
+    ET.SubElement(cursor, tag("animate"), {"attributeName": "opacity", "values": "1;1;0;0", "keyTimes": "0;0.5;0.5;1", "dur": "1.1s", "repeatCount": "indefinite"})
     (ASSETS / "terminal.svg").write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
 
 
-def build_status():
-    """Clean animated status strip -> assets/status.svg."""
-    W, H = 880, 150
-    root = ET.Element(tag("svg"), {"width": str(W), "height": str(H), "viewBox": f"0 0 {W} {H}", "role": "img",
-        "aria-label": "System status: CS undergrad, final year. Focus AI/ML and security. Status online."})
-    ET.SubElement(root, tag("rect"), {"x": ".5", "y": ".5", "width": str(W-1), "height": str(H-1), "rx": "12", "fill": "#0d1117", "stroke": "#30363d"})
-    def t(x, y, v, size=12, color="#c9d1d9", weight="400", anchor=None, letter="0"):
-        a = {"x": str(x), "y": str(y), "fill": color, "font-family": MONO, "font-size": str(size), "font-weight": weight, "letter-spacing": letter}
-        if anchor: a["text-anchor"] = anchor
-        n = ET.SubElement(root, tag("text"), a); n.text = v; return n
-    t(28, 34, "> SYSTEM.STATUS", 11, "#3fb950", "700", letter="1.4")
-    dot = ET.SubElement(root, tag("circle"), {"cx": "846", "cy": "30", "r": "4", "fill": "#3fb950"})
-    ET.SubElement(dot, tag("animate"), {"attributeName": "opacity", "values": "1;.25;1", "dur": "2s", "repeatCount": "indefinite"})
-    t(834, 34, "ONLINE", 10, "#3fb950", "700", "end", "1.2")
-    ET.SubElement(root, tag("path"), {"d": "M28 46h824", "stroke": "#262c36"})
-    cols = [("ROLE", "CS Undergrad", "Final Year"), ("FOCUS", "AI/ML & Security", "tool development"),
-            ("STACK", "Python · JS · C · C++", "Bash"), ("TOOLKIT", "Git · Docker", "BurpSuite · Metasploit")]
-    for i, (k, v1, v2) in enumerate(cols):
-        x = 28 + i*206
-        t(x, 72, k, 9, "#8b949e", "600", letter="1.4")
-        t(x, 94, v1, 13, "#f0f6fc", "700")
-        t(x, 112, v2, 11, "#9198a1")
-        if i < 3: ET.SubElement(root, tag("path"), {"d": f"M{x+190} 62v58", "stroke": "#262c36"})
-    # scanning line along the bottom edge
-    ET.SubElement(root, tag("path"), {"d": "M28 134h824", "stroke": "#262c36"})
-    scan = ET.SubElement(root, tag("rect"), {"x": "28", "y": "133", "width": "90", "height": "2", "rx": "1", "fill": "#3fb950"})
-    ET.SubElement(scan, tag("animate"), {"attributeName": "x", "values": "28;762;28", "dur": "6s", "repeatCount": "indefinite"})
-    (ASSETS / "status.svg").write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
+def _anim_once(node, reveal, total=None):
+    total = total or 4.0
+    t = min(reveal / total, 0.99)
+    ET.SubElement(node, tag("animate"), {"attributeName": "opacity", "values": "0;0;1;1", "keyTimes": f"0;{t:.4f};{t+0.001:.4f};1",
+        "dur": f"{total}s", "begin": "0s", "fill": "freeze", "calcMode": "discrete"})
+
+
+def build_icons():
+    """Outlined circular link icons -> assets/icon-*.svg."""
+    def icon(name, body, label):
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="{label}">'
+               f'<circle cx="28" cy="28" r="26" fill="none" stroke="#8b949e" stroke-width="2"/>{body}</svg>')
+        (ASSETS / f"icon-{name}.svg").write_text(svg, encoding="utf-8")
+    g = 'fill="none" stroke="#c9d1d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+    icon("portfolio", f'<g {g}><circle cx="28" cy="28" r="11"/><ellipse cx="28" cy="28" rx="4.5" ry="11"/><path d="M17 28h22M19 22h18M19 34h18"/></g>', "Portfolio")
+    icon("linkedin", '<g fill="#c9d1d9"><rect x="17" y="24" width="4.5" height="14" rx="1"/><circle cx="19.25" cy="19.5" r="2.7"/>'
+         '<path d="M25 24h4.3v2c.8-1.4 2.4-2.4 4.6-2.4 4 0 5.1 2.6 5.1 6.3V38h-4.5v-7c0-1.7-.5-2.8-2.1-2.8-1.7 0-2.4 1.2-2.4 2.9V38H25z"/></g>', "LinkedIn")
+    icon("email", f'<g {g}><rect x="16" y="20" width="24" height="17" rx="3"/><path d="M17 22l11 8 11-8"/></g>', "Email")
+    icon("x", '<path transform="translate(16 16) scale(.9)" fill="#c9d1d9" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>', "X")
+    icon("github", '<path transform="translate(15 15) scale(1.1)" fill="#c9d1d9" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>', "GitHub")
 
 
 def build_about(user, repos, total):
     display = user.get("name") or USER
     root = ET.Element(tag("svg"), {
-        "width": "260", "height": "266", "viewBox": "0 0 260 266",
+        "width": "300", "height": "320", "viewBox": "0 0 300 320",
         "role": "img", "aria-label": f"{display}: scannable QR code linking to manishp.dev",
     })
     style = ET.SubElement(root, tag("style"))
     style.text = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
 
-    # Use the live, full-color GitHub avatar as the QR artwork, with opaque QR modules on top.
-    avatar_png = None
-    avatar_url = user.get("avatar_url")
-    if avatar_url:
-        try:
-            request = urllib.request.Request(avatar_url, headers={"User-Agent": "profile-readme-assets"})
-            with urllib.request.urlopen(request, timeout=25) as response:
-                avatar = Image.open(BytesIO(response.read())).convert("RGB")
-            avatar = ImageOps.fit(avatar, (256, 256), method=Image.Resampling.LANCZOS)
-            # Lift shadows while preserving the avatar's actual hue and saturation for the QR artwork.
-            tone_curve = [round(255 * (value / 255) ** 0.5) for value in range(256)]
-            avatar = avatar.point(tone_curve * 3)
-            buffer = BytesIO()
-            avatar.save(buffer, format="PNG", optimize=True)
-            avatar_png = "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
-        except Exception as exc:
-            print(f"Could not refresh portfolio QR avatar: {exc}")
-
-    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H, border=4, box_size=1)
+    # Scannable QR: dark modules on a light field with a quiet zone, centred vertically in a 300x320 canvas.
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_Q, border=0, box_size=1)
     qr.add_data("https://manishp.dev")
     qr.make(fit=True)
     matrix = qr.get_matrix()
     n = len(matrix)
-    qr_x, qr_y, qr_size = 5.0, 8.0, 250.0
-    pitch = qr_size / n
-    link = ET.SubElement(root, tag("a"), {"href": "https://manishp.dev", "aria-label": "Scan or select to open manishp.dev"})
-    if avatar_png:
-        ET.SubElement(link, tag("image"), {
-            "x": f"{qr_x+4*pitch:.3f}", "y": f"{qr_y+4*pitch:.3f}",
-            "width": f"{(n-8)*pitch:.3f}", "height": f"{(n-8)*pitch:.3f}",
-            "href": avatar_png, "preserveAspectRatio": "xMidYMid slice",
-        })
-
-    # Keep the three finder patterns and their separator modules crisp and high contrast.
-    finder_origins = ((4, 4), (n-11, 4), (4, n-11))
-    for row0, col0 in finder_origins:
-        ET.SubElement(link, tag("rect"), {
-            "x": f"{qr_x+col0*pitch:.3f}", "y": f"{qr_y+row0*pitch:.3f}",
-            "width": f"{7*pitch:.3f}", "height": f"{7*pitch:.3f}", "fill": "#f2f6f1",
-        })
-
-    def in_finder(row, col):
-        return any(r0 <= row < r0+7 and c0 <= col < c0+7 for r0, c0 in finder_origins)
-
+    card = 290.0
+    quiet = 3
+    pitch = (card - 2*quiet*(card/(n+2*quiet))) / n
+    pitch = card / (n + 2*quiet)
+    cx, cy = 5.0, (320 - card) / 2
+    ET.SubElement(root, tag("rect"), {"x": f"{cx}", "y": f"{cy}", "width": f"{card}", "height": f"{card}", "rx": "14", "fill": "#ffffff"})
+    ox, oy = cx + quiet*pitch, cy + quiet*pitch
+    path = []
     for row, values in enumerate(matrix):
         for col, dark in enumerate(values):
-            if not dark:
-                continue
-            color = "#111a1c"
-            if not in_finder(row, col) and (row * 13 + col * 7) % 5 < 2:
-                color = "#00a6a0"
-            inset = 0.08 if row >= 4 and col >= 4 and row < n-4 and col < n-4 else 0
-            ET.SubElement(link, tag("rect"), {
-                "x": f"{qr_x + col*pitch + inset:.3f}", "y": f"{qr_y + row*pitch + inset:.3f}",
-                "width": f"{pitch - inset*2:.3f}", "height": f"{pitch - inset*2:.3f}",
-                "rx": "0", "fill": color,
-            })
+            if dark:
+                path.append(f"M{ox+col*pitch:.3f} {oy+row*pitch:.3f}h{pitch+0.02:.3f}v{pitch+0.02:.3f}h-{pitch+0.02:.3f}z")
+    ET.SubElement(root, tag("path"), {"d": "".join(path), "fill": "#0d1117"})
     (ASSETS / "about-panel.svg").write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
 
 def build_exploring(repos):
-    """Two separate cards so each one can be wrapped in its own link in the README."""
+    """Two compact, equal-size cards (each linked separately in the README)."""
     sans = "-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
-    def card(name_file, height, label, header, row):
-        root = ET.Element(tag("svg"), {"width": "430", "height": str(height), "viewBox": f"0 0 430 {height}", "role": "img", "aria-label": label})
-        ET.SubElement(root, tag("rect"), {"x": ".5", "y": ".5", "width": "429", "height": str(height-1), "rx": "12", "fill": "#151b23", "stroke": "#262c36"})
-        def text(x, y, value, size=12, color="#f0f6fc", weight="400", family=sans, letter="0", **extra):
-            el = ET.SubElement(root, tag("text"), {"x": str(x), "y": str(y), "fill": color, "font-family": family, "font-size": str(size), "font-weight": str(weight), "letter-spacing": str(letter), **extra})
+    def card(name_file, label, row):
+        root = ET.Element(tag("svg"), {"width": "430", "height": "96", "viewBox": "0 0 430 96", "role": "img", "aria-label": label})
+        ET.SubElement(root, tag("rect"), {"x": ".5", "y": ".5", "width": "429", "height": "95", "rx": "12", "fill": "#151b23", "stroke": "#262c36"})
+        def text(x, y, value, size=12, color="#f0f6fc", weight="400", family=sans, **extra):
+            el = ET.SubElement(root, tag("text"), {"x": str(x), "y": str(y), "fill": color, "font-family": family, "font-size": str(size), "font-weight": str(weight), **extra})
             el.text = value
-        y = 75 if header else 38
-        if header:
-            text(22, 30, "> ALSO EXPLORING", 10, "#3fb950", "700", MONO, "1.2")
-            ET.SubElement(root, tag("path"), {"d": "M22 42h386", "stroke": "#303844"})
         num, name, desc, lang, color = row
-        text(22, y, num, 10, "#8b949e", "600", MONO)
-        ET.SubElement(root, tag("rect"), {"x": "52", "y": str(y-17), "width": "22", "height": "22", "rx": "4", "fill": color})
-        text(63, y-2, "PY" if lang == "Python" else "C+", 8, "#ffffff", "700", MONO, **{"text-anchor": "middle"})
-        text(88, y-3, name, 14, "#f0f6fc", "700")
-        text(88, y+16, desc, 11, "#9198a1")
-        text(408, y-3, lang, 9, "#8b949e", "500", MONO, **{"text-anchor": "end"})
+        text(22, 36, "> ALSO EXPLORING " + num, 9, "#3fb950", "700", MONO, **{"letter-spacing": "1.2"})
+        ET.SubElement(root, tag("rect"), {"x": "22", "y": "50", "width": "26", "height": "26", "rx": "5", "fill": color})
+        text(35, 67, "PY" if lang == "Python" else "C+", 9, "#ffffff", "700", MONO, **{"text-anchor": "middle"})
+        text(62, 60, name, 14, "#f0f6fc", "700")
+        text(62, 77, desc, 11, "#9198a1")
+        text(408, 60, lang, 9, "#8b949e", "500", MONO, **{"text-anchor": "end"})
         (ASSETS / name_file).write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
-    card("explore-aeris.svg", 106, "AERIS: Wayland desktop panels that render files in place", True, ("01", "AERIS", "Wayland desktop panels that render files in place", "Python", "#3572A5"))
-    card("explore-career-engine.svg", 66, "Career Engine: local-first, explainable career-email signals", False, ("02", "Career Engine", "Local-first, explainable career-email signals", "C++", "#f34b7d"))
+    card("explore-aeris.svg", "AERIS: Wayland desktop panels that render files in place", ("01", "AERIS", "Wayland desktop panels that render files in place", "Python", "#3572A5"))
+    card("explore-career-engine.svg", "Career Engine: local-first, explainable career-email signals", ("02", "Career Engine", "Local-first, explainable career-email signals", "C++", "#f34b7d"))
 
 def build_toolchain(repos):
     source=Path(__file__).parent/"templates"/"stock-list.svg"
@@ -436,7 +318,7 @@ def main():
     build_hud(user, repos, total)
     build_ascii()
     build_terminal()
-    build_status()
+    build_icons()
     build_about(user, repos, total)
     build_exploring(repos)
     build_toolchain(repos)
