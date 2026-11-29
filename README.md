@@ -7,16 +7,10 @@
 
 ## About
 
-<table>
-  <tr>
-    <td width="70%" valign="middle">
-      <a href="https://terminal.manishp.dev"><img src="./assets/terminal.svg" width="100%" alt="Terminal at terminal.manishp.dev — type 'help' to see commands"></a>
-    </td>
-    <td width="30%" align="center" valign="middle">
-      <a href="https://manishp.dev"><img src="./assets/about-panel.svg" width="100%" alt="Scannable QR code linking to manishp.dev"></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://terminal.manishp.dev"><img src="./assets/terminal.svg?v=3" width="560" alt="Terminal at terminal.manishp.dev — type 'help' to see commands"></a>
+  <a href="https://manishp.dev"><img src="./assets/about-panel.svg?v=3" width="250" alt="Scannable QR code linking to manishp.dev"></a>
+</p>
 
 <p align="center">
   <img src="./assets/profile-hud.svg" width="100%" alt="GitHub profile stats: original repositories, languages, contributions and year joined">
