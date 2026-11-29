@@ -46,8 +46,6 @@ Recently updated repositories, remixed as a record sleeve.
   <img src="./assets/mixtape.svg" width="100%" alt="Manish P’s GitHub repositories as a mixtape">
 </picture>
 
-<img src="./assets/header-findme.svg" width="100%" alt="Find me">
-
 <p align="center">
   <a href="https://manishp.dev"><img src="./assets/icon-portfolio.svg" width="48" alt="Portfolio"></a>&nbsp;&nbsp;
   <a href="https://www.linkedin.com/in/rixscx/"><img src="./assets/icon-linkedin.svg" width="48" alt="LinkedIn"></a>&nbsp;&nbsp;
