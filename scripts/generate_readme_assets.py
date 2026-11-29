@@ -122,33 +122,39 @@ def build_hud(user, repos, total):
     (ASSETS / "profile-hud.svg").write_text("".join(svg), encoding="utf-8")
 
 
+def build_ascii():
+    """Standalone animated ASCII wordmark -> assets/ascii.svg (placed independently in the README)."""
+    wordmark = ET.parse(Path(__file__).parent / "templates" / "wordmark.svg").getroot()
+    art_group = next(node for node in wordmark if node.tag == tag("g") and node.get("clip-path"))
+    art = copy.deepcopy(art_group)
+    first_frame = next((node for node in art if node.tag == tag("g")), None)
+    if first_frame is not None:
+        first_frame.set("opacity", "1")
+    root = ET.Element(tag("svg"), {
+        "width": "1307", "height": "265", "viewBox": "18 41 1307 265",
+        "role": "img", "aria-label": "Animated ASCII wordmark",
+    })
+    style = ET.SubElement(root, tag("style"))
+    style.text = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
+    defs = wordmark.find(tag("defs"))
+    wipe = next((n for n in defs if n.tag == tag("clipPath") and n.get("id") == "wm-themanishcode-aurora-wipe"), None) if defs is not None else None
+    if wipe is not None:
+        clip_rect = next((n for n in wipe if n.tag == tag("rect")), None)
+        if clip_rect is not None:
+            clip_rect.set("width", "1306.4")
+        ET.SubElement(root, tag("defs")).append(copy.deepcopy(wipe))
+    root.append(art)
+    (ASSETS / "ascii.svg").write_text(ET.tostring(root, encoding="unicode", xml_declaration=True), encoding="utf-8")
+
+
 def build_about(user, repos, total):
     display = user.get("name") or USER
     root = ET.Element(tag("svg"), {
         "width": "880", "height": "272", "viewBox": "0 0 880 272",
-        "role": "img", "aria-label": f"About {display}: animated ASCII wordmark and portfolio QR code",
+        "role": "img", "aria-label": f"About {display}: terminal launcher, profile summary and portfolio QR code",
     })
     style = ET.SubElement(root, tag("style"))
     style.text = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
-
-    # Reuse the original animated ASCII wordmark on a transparent canvas.
-    wordmark = ET.parse(Path(__file__).parent / "templates" / "wordmark.svg").getroot()
-    art_group = next((node for node in wordmark if node.tag == tag("g") and node.get("clip-path")), None)
-    original_ascii = copy.deepcopy(art_group) if art_group is not None else None
-    if original_ascii is not None:
-        first_frame = next((node for node in original_ascii if node.tag == tag("g")), None)
-        if first_frame is not None:
-            first_frame.set("opacity", "1")
-        defs = wordmark.find(tag("defs"))
-        wipe = next((node for node in defs if node.tag == tag("clipPath") and node.get("id") == "wm-themanishcode-aurora-wipe"), None) if defs is not None else None
-        if wipe is not None:
-            clip_rect = next((node for node in wipe if node.tag == tag("rect")), None)
-            if clip_rect is not None:
-                clip_rect.set("width", "1306.4")
-            local_defs = ET.SubElement(root, tag("defs"))
-            local_defs.append(copy.deepcopy(wipe))
-        mark = ET.SubElement(root, tag("g"), {"transform": "translate(32 -20) scale(.42)", "aria-label": "Animated original ASCII wordmark"})
-        mark.append(original_ascii)
 
     # Use the live, full-color GitHub avatar as the QR artwork, with opaque QR modules on top.
     avatar_png = None
@@ -178,8 +184,8 @@ def build_about(user, repos, total):
     link = ET.SubElement(root, tag("a"), {"href": "https://manishp.dev", "aria-label": "Scan or select to open manishp.dev"})
     if avatar_png:
         ET.SubElement(link, tag("image"), {
-            "x": f"{qr_x:.3f}", "y": f"{qr_y:.3f}",
-            "width": f"{qr_size:.3f}", "height": f"{qr_size:.3f}",
+            "x": f"{qr_x+4*pitch:.3f}", "y": f"{qr_y+4*pitch:.3f}",
+            "width": f"{(n-8)*pitch:.3f}", "height": f"{(n-8)*pitch:.3f}",
             "href": avatar_png, "preserveAspectRatio": "xMidYMid slice",
         })
 
@@ -187,12 +193,12 @@ def build_about(user, repos, total):
     finder_origins = ((4, 4), (n-11, 4), (4, n-11))
     for row0, col0 in finder_origins:
         ET.SubElement(link, tag("rect"), {
-            "x": f"{qr_x+(col0-1)*pitch:.3f}", "y": f"{qr_y+(row0-1)*pitch:.3f}",
-            "width": f"{9*pitch:.3f}", "height": f"{9*pitch:.3f}", "fill": "#f2f6f1",
+            "x": f"{qr_x+col0*pitch:.3f}", "y": f"{qr_y+row0*pitch:.3f}",
+            "width": f"{7*pitch:.3f}", "height": f"{7*pitch:.3f}", "fill": "#f2f6f1",
         })
 
     def in_finder(row, col):
-        return any(r0-1 <= row < r0+8 and c0-1 <= col < c0+8 for r0, c0 in finder_origins)
+        return any(r0 <= row < r0+7 and c0 <= col < c0+7 for r0, c0 in finder_origins)
 
     for row, values in enumerate(matrix):
         for col, dark in enumerate(values):
@@ -213,6 +219,18 @@ def build_about(user, repos, total):
             "font-size": str(size), "font-weight": str(weight), "letter-spacing": str(letter),
         })
         node.text = value
+        return node
+
+    # Terminal preview panel (GitHub READMEs cannot embed iframes, so this is a static stand-in).
+    mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+    ET.SubElement(root, tag("rect"), {"x": "32.5", "y": "12.5", "width": "540", "height": "100", "rx": "9", "fill": "#0d1117", "stroke": "#30363d"})
+    ET.SubElement(root, tag("path"), {"d": "M33 21a8.5 8.5 0 0 1 8.5-8.5h522A8.5 8.5 0 0 1 572 21v13H33z", "fill": "#161b22"})
+    for i, c in enumerate(("#ff5f56", "#ffbd2e", "#27c93f")):
+        ET.SubElement(root, tag("circle"), {"cx": str(48+i*16), "cy": "24", "r": "4.5", "fill": c})
+    add_text(302, 28, "themanishcode.github.io", 10, "#8b949e", mono, "400", "0.3").set("text-anchor", "middle")
+    add_text(48, 58, "$ ./initialize --terminal-core", 12, "#39ff14", mono, "600")
+    add_text(48, 78, "> booting portfolio shell ... ok", 11, "#8b949e", mono)
+    add_text(48, 96, "> open https://themanishcode.github.io", 11, "#c9d1d9", mono)
 
     add_text(36, 130, "[!] ROOT MSG: I build useful tools and make", 15, "#f0f6fc")
     add_text(36, 153, "AI decisions testable, explainable, and human-controlled.", 14, "#c9d1d9")
@@ -286,6 +304,7 @@ def main():
             build_card(project, repo)
     total, _ = contributions()
     build_hud(user, repos, total)
+    build_ascii()
     build_about(user, repos, total)
     build_exploring(repos)
     build_toolchain(repos)
