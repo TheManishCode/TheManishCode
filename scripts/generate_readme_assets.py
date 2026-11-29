@@ -292,7 +292,7 @@ def build_icons():
 def build_about(user, repos, total):
     display = user.get("name") or USER
     root = ET.Element(tag("svg"), {
-        "width": "300", "height": str(QR_CANVAS_H), "viewBox": f"0 0 300 {QR_CANVAS_H}",
+        "width": "324", "height": str(QR_CANVAS_H), "viewBox": f"0 0 324 {QR_CANVAS_H}",
         "role": "img", "aria-label": f"{display}: scannable QR code linking to manishp.dev",
     })
     style = ET.SubElement(root, tag("style"))
@@ -320,11 +320,12 @@ def build_about(user, repos, total):
     qr.make(fit=True)
     matrix = qr.get_matrix()
     n = len(matrix)
-    card, quiet = 300.0, 0
+    card, quiet = 300.0, 2
     pitch = card / (n + 2*quiet)
-    cx, cy = 0.0, (QR_CANVAS_H - card) / 2
+    cx, cy = 24.0, (QR_CANVAS_H - card) / 2
     ox, oy = cx + quiet*pitch, cy + quiet*pitch
     link = ET.SubElement(root, tag("a"), {"href": "https://manishp.dev", "aria-label": "Scan or select to open manishp.dev"})
+    ET.SubElement(link, tag("rect"), {"x": f"{cx}", "y": f"{cy}", "width": f"{card}", "height": f"{card}", "rx": "10", "fill": "#f7faf6"})
     if avatar_png:
         ET.SubElement(link, tag("image"), {"x": f"{ox:.3f}", "y": f"{oy:.3f}", "width": f"{n*pitch:.3f}", "height": f"{n*pitch:.3f}",
                                            "href": avatar_png, "preserveAspectRatio": "xMidYMid slice"})

@@ -8,8 +8,8 @@
 ## About
 
 <p align="center">
-  <a href="https://terminal.manishp.dev"><img src="./assets/terminal.svg?v=6" width="520" alt="Terminal replica cycling through help, whoami, skills, quote and ls"></a>
-  <a href="https://manishp.dev"><img src="./assets/about-panel.svg?v=7" width="300" alt="QR code linking to manishp.dev"></a>
+  <a href="https://terminal.manishp.dev"><img src="./assets/terminal.svg?v=8" width="500" alt="Terminal replica cycling through help, whoami, skills, quote and ls"></a>
+  <a href="https://manishp.dev"><img src="./assets/about-panel.svg?v=8" width="324" alt="QR code linking to manishp.dev"></a>
 </p>
 
 <p align="center">
