@@ -8,8 +8,12 @@
 ## About
 
 <p align="center">
-  <a href="https://terminal.manishp.dev"><img src="./assets/terminal.svg?v=3" width="560" alt="Terminal at terminal.manishp.dev — type 'help' to see commands"></a>
-  <a href="https://manishp.dev"><img src="./assets/about-panel.svg?v=3" width="250" alt="Scannable QR code linking to manishp.dev"></a>
+  <a href="https://terminal.manishp.dev"><img src="./assets/terminal.svg?v=4" width="560" alt="Terminal replica cycling through help, whoami, skills, quote and ls"></a>
+  <a href="https://manishp.dev"><img src="./assets/about-panel.svg?v=4" width="250" alt="Scannable QR code linking to manishp.dev"></a>
+</p>
+
+<p align="center">
+  <img src="./assets/status.svg?v=4" width="100%" alt="System status: CS undergrad, focus AI/ML and security, online">
 </p>
 
 <p align="center">
@@ -22,21 +26,18 @@
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/TheManishCode/MemoryLab"><img src="./assets/featured-memorylab.svg" width="100%" alt="MemoryLab project card"></a>
-      <p><i>Work in progress · local-only, no hosted demo yet.</i></p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/TheManishCode/PromptWars_Challenge5_todoh"><img src="./assets/featured-todoh.svg" width="100%" alt="to;doh event planner project card"></a>
-      <p><a href="https://todoh.manishp.dev">Live demo</a> · <a href="https://github.com/TheManishCode/PromptWars_Challenge5_todoh">Source</a></p>
+      <a href="https://todoh.manishp.dev"><img src="./assets/featured-todoh.svg" width="100%" alt="to;doh event planner project card"></a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/TheManishCode/vtu-diary-extension"><img src="./assets/featured-vtu-diary.svg" width="100%" alt="VTU diary extension project card"></a>
-      <p><a href="https://github.com/TheManishCode/vtu-diary-extension">Chrome extension · source</a></p>
     </td>
     <td width="50%" valign="top">
-      <img src="./assets/also-exploring.svg" width="100%" alt="Also exploring: AERIS and Career Engine">
-      <p><a href="https://github.com/TheManishCode/AERIS">AERIS source</a> · <a href="https://github.com/TheManishCode/career-engine-core">Career Engine source</a></p>
+      <a href="https://github.com/TheManishCode/AERIS"><img src="./assets/explore-aeris.svg" width="100%" alt="AERIS project card"></a><br>
+      <a href="https://github.com/TheManishCode/career-engine-core"><img src="./assets/explore-career-engine.svg" width="100%" alt="Career Engine project card"></a>
     </td>
   </tr>
 </table>
